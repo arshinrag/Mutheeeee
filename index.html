@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffe4ef">
+  <title>A Little Place For Aishuuu 💗</title>
+  <style>
+    :root {
+      --pink: #ff6fae;
+      --deep: #d94b8c;
+      --ink: #713b59;
+      --cream: #fff9fc;
+      --soft: #ffe8f1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; overflow-x: hidden;
+      font-family: "Trebuchet MS", system-ui, sans-serif;
+      color: var(--ink);
+      background: radial-gradient(circle at top left, #fff 0, transparent 35%),
+                  linear-gradient(145deg, #ffe7f0, #fff5f8 55%, #ffd9e9);
+    }
+    .hearts { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .heart {
+      position: absolute; bottom: -40px; opacity: .65;
+      animation: floatUp linear forwards; user-select: none;
+    }
+    @keyframes floatUp {
+      to { transform: translateY(-110vh) rotate(25deg); opacity: 0; }
+    }
+    main {
+      position: relative; z-index: 1; width: min(92%, 620px);
+      margin: 0 auto; padding: 28px 0 42px;
+    }
+    .topline { text-align: center; font-size: .82rem; letter-spacing: .12em; text-transform: uppercase; color: #bb7093; }
+    .card {
+      margin-top: 16px; padding: clamp(22px, 6vw, 38px);
+      border: 1px solid rgba(255,255,255,.9); border-radius: 28px;
+      background: rgba(255,255,255,.78);
+      box-shadow: 0 18px 50px rgba(191, 93, 137, .13);
+      text-align: center; backdrop-filter: blur(8px);
+    }
+    .sticker { font-size: 3.4rem; margin: 2px 0 8px; }
+    h1 { font-size: clamp(2rem, 8vw, 3.1rem); line-height: 1.08; margin: 8px 0 12px; color: var(--deep); }
+    h2 { color: var(--deep); margin: 0 0 10px; font-size: 1.55rem; }
+    p { line-height: 1.65; }
+    .sub { max-width: 430px; margin: 0 auto 22px; color: #93627b; }
+    button {
+      border: 0; border-radius: 999px; padding: 13px 20px; margin: 6px;
+      background: var(--pink); color: white; font-weight: 700; font-size: 1rem;
+      box-shadow: 0 7px 16px rgba(217,75,140,.2); cursor: pointer;
+      transition: transform .18s, background .18s;
+    }
+    button:active { transform: scale(.96); }
+    button.secondary { background: #fff0f6; color: var(--deep); border: 1px solid #ffd0e2; box-shadow: none; }
+    .hidden { display: none; }
+    .message {
+      min-height: 82px; display: grid; place-items: center; padding: 16px;
+      margin: 18px 0; border-radius: 18px; background: #fff1f7;
+      color: #8c4b6b; font-size: 1.08rem; line-height: 1.5;
+    }
+    .reasons { display: grid; gap: 10px; margin-top: 18px; }
+    .reason {
+      padding: 13px 15px; border-radius: 16px; background: #fff3f8;
+      text-align: left; opacity: 0; transform: translateY(8px);
+      animation: pop .35s forwards;
+    }
+    @keyframes pop { to { opacity: 1; transform: translateY(0); } }
+    .tiny { color: #b17a96; font-size: .86rem; }
+    .footer { text-align: center; padding: 18px 10px 0; color: #b17a96; font-size: .85rem; }
+    .sparkle { display: inline-block; animation: wiggle 1.8s ease-in-out infinite; }
+    @keyframes wiggle { 0%,100% { transform: rotate(-8deg) } 50% { transform: rotate(8deg) } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts" aria-hidden="true"></div>
+  <main>
+    <div class="topline">a tiny happiness delivery ♡</div>
+
+    <section class="card" id="welcome">
+      <div class="sticker">🌷</div>
+      <h1>Hey, Aishuuu!</h1>
+      <p class="sub">I heard today might not be your favourite day. So I made you a tiny corner of the internet, just for a little smile.</p>
+      <button onclick="openSurprise()">Open your little surprise 💌</button>
+      <p class="tiny">Warning: may contain an unreasonable amount of cuteness.</p>
+    </section>
+
+    <section class="card hidden" id="surprise">
+      <div class="sticker">🧸💗</div>
+      <h2>First things first…</h2>
+      <p class="sub">You don't have to be cheerful every second, okay? You can have off days. You're still wonderful on those days, too.</p>
+      <div class="message" id="message">Tap the button. Your smile mission begins! ✨</div>
+      <button onclick="newMessage()">Make me smile</button>
+      <button class="secondary" onclick="showReasons()">A few reminders 🌸</button>
+      <div class="reasons hidden" id="reasons">
+        <div class="reason">🌼 You make ordinary moments feel special.</div>
+        <div class="reason">💗 Your presence matters more than you know.</div>
+        <div class="reason">✨ You deserve kindness, patience, and lovely things.</div>
+        <div class="reason">🫶 You don't need to pretend you're okay. Just be you.</div>
+        <div class="reason">🎀 And yes, you're officially too cute to argue with this website.</div>
+      </div>
+    </section>
+
+    <section class="card hidden" id="ending">
+      <div class="sticker"><span class="sparkle">💖</span></div>
+      <h2>One last thing, Aishuuu…</h2>
+      <p style="font-size:1.2rem; color:#d94b8c; font-weight:700;">You deserve to be happy, always.</p>
+      <p class="sub">Take your time, breathe, and remember that brighter moments are still ahead. Sending you a pocketful of virtual hugs. 🌷</p>
+      <button onclick="restart()">Replay the happiness ✨</button>
+    </section>
+
+    <div class="footer">made with a little extra love, just for you ♡</div>
+  </main>
+
+  <script>
+    const messages = [
+      "Breaking news: Aishuuu is still the cutest person on this webpage. 📰💗",
+      "Tiny reminder: one difficult day doesn't make a difficult life. 🌷",
+      "If smiles were stars, you would have your own galaxy. ✨",
+      "Hydration check! Have a little water and give yourself a soft moment. 💧",
+      "Sending one (1) certified, extremely fluffy virtual hug. 🧸",
+      "Your only task right now: be gentle with yourself. That's enough. 💕",
+      "Plot twist: tomorrow has the potential to be a really lovely day. 🌈"
+    ];
+    let lastMessage = -1;
+
+    function openSurprise() {
+      document.getElementById('welcome').classList.add('hidden');
+      document.getElementById('surprise').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function newMessage() {
+      let n;
+      do { n = Math.floor(Math.random() * messages.length); } while (n === lastMessage);
+      lastMessage = n;
+      document.getElementById('message').textContent = messages[n];
+      if (navigator.vibrate) navigator.vibrate(35);
+    }
+    function showReasons() {
+      document.getElementById('reasons').classList.remove('hidden');
+      document.getElementById('ending').classList.remove('hidden');
+      document.getElementById('ending').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    function restart() {
+      document.getElementById('welcome').classList.remove('hidden');
+      document.getElementById('surprise').classList.add('hidden');
+      document.getElementById('ending').classList.add('hidden');
+      document.getElementById('reasons').classList.add('hidden');
+      document.getElementById('message').textContent = 'Tap the button. Your smile mission begins! ✨';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    const heartBox = document.getElementById('hearts');
+    function floatingHeart() {
+      const heart = document.createElement('span');
+      heart.className = 'heart';
+      heart.textContent = ['♡','♥','💗','✨','🌸'][Math.floor(Math.random()*5)];
+      heart.style.left = Math.random()*100 + 'vw';
+      heart.style.fontSize = (14 + Math.random()*18) + 'px';
+      heart.style.animationDuration = (7 + Math.random()*6) + 's';
+      heartBox.appendChild(heart);
+      setTimeout(() => heart.remove(), 13500);
+    }
+    setInterval(floatingHeart, 850);
+  </script>
+</body>
+</html>
